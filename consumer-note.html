@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -11,7 +10,7 @@
 <meta name="theme-color" content="#28548b">
 <link rel="manifest" href="./consumer-note-manifest.json">
 <link rel="apple-touch-icon" href="./consumer-note-icon-192.png">
-<title>소비자 관리노트 v37</title>
+<title>소비자 관리노트 v38</title>
 <script>
 /* ═══════════════════════════════════════════════════════
    ▼ 접속 암호 — 지금은 비어 있어서 꺼져 있습니다
@@ -679,6 +678,37 @@ body:not([data-page="people"]) .people-only,body:not([data-page="people"]) #list
 @media(max-width:370px){.dashboard-intro{flex-direction:column;}.intro-count{align-self:stretch;display:flex;align-items:center;gap:8px;}.intro-count strong{font-size:24px;}.intro-count small{margin-left:auto;}.detail-jumps{display:grid;grid-template-columns:1fr 1fr;}.tbtn{font-size:12px;}}
 
 
+/* ── v38 음성 기록 ── */
+.voice-bar{background:#f3f7fd;border:1px dashed #9db8dc;border-radius:12px;padding:12px;margin:4px 0 12px;}
+.voice-main{display:flex;align-items:center;gap:10px;}
+.voice-btn{flex:none;border:0;background:#2a5a96;color:#fff;border-radius:22px;padding:10px 16px;font-size:14px;font-weight:700;}
+.voice-btn.on{background:#c62828;animation:vpulse 1.2s infinite;}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 #c6282855}50%{box-shadow:0 0 0 7px #c6282800}}
+.voice-guide{font-size:12.5px;color:#3d5878;line-height:1.5;}
+.voice-guide b{color:#2a5a96;}
+.voice-live{display:none;margin-top:9px;background:#fff;border:1px solid #d6e2f1;border-radius:9px;padding:9px 10px;font-size:13.5px;line-height:1.6;color:#223;min-height:22px;}
+.voice-live.show{display:block;}
+.voice-live i{color:#8a99ad;font-style:normal;}
+.mic-mini{border:1px solid #c9d8ec;background:#fff;color:#2a5a96;border-radius:14px;padding:1px 9px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:1px;}
+.mic-mini.on{background:#c62828;border-color:#c62828;color:#fff;}
+.voice-fab{position:fixed;right:14px;bottom:24px;z-index:120;display:none;border:0;background:#2a5a96;color:#fff;border-radius:24px;padding:12px 18px;font-size:15px;font-weight:800;box-shadow:0 4px 14px #1b2f4a40;}
+.voice-fab.show{display:block;}
+.voice-fab.on{background:#c62828;animation:vpulse 1.2s infinite;}
+.voice-target{outline:2px solid #c62828 !important;outline-offset:1px;background:#fff7f7 !important;}
+.date-plan-voice-btn{padding:7px 12px;border-radius:8px;border:1px solid #9db8dc;background:#f3f7fd;color:#2a5a96;font-size:12px;font-weight:700;}
+.vplan{margin:8px 12px;background:#f3f7fd;border:1px dashed #9db8dc;border-radius:12px;padding:12px;}
+.vplan-step{font-size:11.5px;color:#5b7493;font-weight:700;margin-bottom:3px;}
+.vplan-q{font-size:14px;color:#1f3550;line-height:1.5;}
+.vplan-q b{color:#2a5a96;}
+.vplan-sub{font-size:12.5px;color:#4b607a;margin-top:4px;}
+.vplan-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;}
+.vplan-chips button{border:1px solid #c9d8ec;background:#fff;color:#2a5a96;border-radius:18px;padding:8px 14px;font-size:13.5px;font-weight:700;}
+.vplan-live{margin-top:8px;background:#fff;border:1px solid #d6e2f1;border-radius:9px;padding:9px 10px;font-size:13.5px;line-height:1.6;min-height:22px;}
+.vplan-live i{color:#8a99ad;font-style:normal;}
+.vplan-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;}
+.vplan-foot button{border:0;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;background:#e9eef5;color:#3a4f69;}
+.vplan-foot .vplan-next,.vplan-foot .vplan-more{background:#2a5a96;color:#fff;}
+.vplan-foot .vplan-next.on{background:#c62828;}
 /* ── v37 백업 알림 ── */
 .backup-remind{display:flex;align-items:center;gap:12px;background:#fff8e6;border:1px solid #f3d48a;color:#7a5200;border-radius:14px;padding:13px 16px;margin:14px 0;font-size:13.5px;line-height:1.55;}
 .backup-remind b{color:#5c3d00;}
@@ -727,7 +757,7 @@ html.gate-ok .gate{display:none;}
     <button class="nav-link" data-page="stats"><span class="nav-icon">▥</span><span>현황 통계</span></button>
     <button class="nav-link" data-page="data"><span class="nav-icon">▤</span><span>데이터 관리</span></button>
   </nav>
-  <div class="nav-note"><strong>소비자 관리노트 v37</strong><small>기록 · 관리 · 성장</small><small>이 기기에 데이터를 저장합니다.</small><small>&copy; 2026 컨설팅 대장</small></div>
+  <div class="nav-note"><strong>소비자 관리노트 v38</strong><small>기록 · 관리 · 성장</small><small>이 기기에 데이터를 저장합니다.</small><small>&copy; 2026 컨설팅 대장</small></div>
 </aside>
 <header>
   <button id="backBtn" style="display:none">← 목록</button>
@@ -765,7 +795,7 @@ html.gate-ok .gate{display:none;}
     <div id="gamePanel" class="game-panel" style="display:none"></div>
     <div id="resultSummary" style="display:none"></div>
     <!-- ▼ 버전 표기 — 파일을 수정할 때 이 번호만 바꾼다 -->
-    <div class="home-only app-ver">소비자 관리노트 &middot; v37<span>&copy; 2026 컨설팅 대장. 무단 복제&middot;배포를 금합니다.</span></div>
+    <div class="home-only app-ver">소비자 관리노트 &middot; v38<span>&copy; 2026 컨설팅 대장. 무단 복제&middot;배포를 금합니다.</span></div>
     <div class="people-only section-caption people-intro"><div><h2>소비자 목록</h2><span>이름을 등록하고 개인별 계획과 실행을 관리하세요.</span></div><span id="workspacePeopleCount"></span></div>
     <div class="qabox">
       <div class="qarow">
@@ -995,6 +1025,16 @@ html.gate-ok .gate{display:none;}
 
     <div class="help-section">
       <div class="help-section-title">3️⃣ 실행 기록 입력</div>
+      <div class="help-item">
+        <div class="help-item-title">🎤 말로 기록하기 (v38)</div>
+        <div class="help-item-desc">기록 추가 → [🎤 말로 기록하기] → 말하고 [■ 다 말했어요]<br>
+          예) "<b>니즈</b> 피부가 건조하다 <b>진행</b> 비긴 체험분 드렸고 좋아하심 <b>피드백</b> 다음 주 장스오 안내"<br>
+          → 니즈·진행·피드백 칸에 나눠 들어갑니다. 말머리가 없으면 '진행' 칸으로.<br>
+          <b>어느 칸이든</b> 글자 칸을 누르면 오른쪽 아래에 [🎤 말로 입력]이 뜹니다 → 누르고 말하기 → [■ 멈추기]<br>
+          <b>계획</b>: 날짜 계획 아래 [🎤 말로 계획] → 영역 고르기 → What · Why · How 를 차례로 물어봅니다<br>
+          <b style="color:#2e7d32">→ 자동 저장은 하지 않습니다. 확인 후 [저장]을 눌러 주세요.</b><br>
+          <span style="color:#888">· 처음 한 번 마이크 허용을 물어봅니다 · 인터넷 연결 필요 · 안 되는 폰은 키보드의 🎤 버튼으로 말해도 됩니다</span></div>
+      </div>
       <div class="help-item">
         <div class="help-item-title">📦 제품 탭</div>
         <div class="help-item-desc">제품군 클릭(11개 브랜드) → 제품명 → 니즈 → 진행 → 피드백<br>→ 🎯 3% 액션 선택 → 단계 선택 → 저장<br><b style="color:#2e7d32">⭐ 제품군 선택 시 활동 현황 카드에 브랜드별 자동 집계!</b><br>예) 뉴트리라이트 3개, 아티스트리 1개 → 활동 현황에 자동 표시</div>
@@ -1322,7 +1362,7 @@ function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0
 function trunc(s,n){s=String(s||'');return s.length>n?s.slice(0,n)+'…':(s||'-');}
 function curC(){return data.consumers.find(c=>c.id===currentId);}
 let _tt=null;
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),1800);}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),Math.max(1800,String(msg).length*80));}   /* [v38] 긴 안내는 더 오래 */
 
 // ── 목록 ──────────────────────────────────────────────
 function buildLegChips(wrapId, selectedLeg, isFilter){
@@ -1666,6 +1706,246 @@ function renderTotalSummary(){
   if(tpEl) tpEl.textContent=totProd;
   if(tbEl) tbEl.textContent=totBiz;
   if(tsEl) tsEl.textContent=totSys;
+}
+
+// ── [v38] 음성 기록 ─────────────────────────────────────
+// 브라우저 음성 인식(ko-KR)으로 말을 글자로 바꾼다. 저장은 하지 않고 칸에 넣기만 → 확인 후 [저장].
+// 한 문장(쉼)마다 끊어 받고 자동으로 이어 듣는다 (안드로이드 크롬의 중복 문장 문제를 피하는 방식).
+var VOICE_FIX=[
+  [/장\s?수\s?오|장\s스오|장스\s오/g,'장스오'],
+  [/에스\s?티\s?피|에스티 피/gi,'STP'],
+  [/에스\s?오\s?피/gi,'SOP'],
+  [/카\s?달\s?로그|카\s?타\s?로그|카탈\s로그/g,'카탈로그'],
+  [/니드\b|니\s즈/g,'니즈'],
+  [/피드\s백/g,'피드백'],
+  [/더블\s엑스/g,'더블엑스']
+];
+function voiceFix(t){ VOICE_FIX.forEach(function(r){ t=t.replace(r[0],r[1]); }); return t.replace(/\s+/g,' ').trim(); }
+function voiceSupported(){ return !!(window.SpeechRecognition||window.webkitSpeechRecognition); }
+var _voice=null;   // 지금 듣고 있는 세션 하나만
+function voiceStop(){
+  if(!_voice) return;
+  var v=_voice; _voice=null; v.stopped=true;
+  try{ v.rec.stop(); }catch(e){}
+  if(v.onDone) v.onDone();
+}
+// opts: onInterim(text), onFinal(text), onDone(), btn
+function voiceStart(opts){
+  if(!voiceSupported()){
+    toast('이 브라우저는 앱 음성 입력을 지원하지 않아요. 칸을 누르고 키보드의 🎤 버튼으로 말해 주세요.');
+    return false;
+  }
+  voiceStop();
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var v={opts:opts,stopped:false,onDone:opts.onDone};
+  function boot(){
+    var rec=new SR(); v.rec=rec;
+    rec.lang='ko-KR'; rec.continuous=false; rec.interimResults=true; rec.maxAlternatives=1;
+    rec.onresult=function(ev){
+      var fin='', tmp='';
+      for(var i=ev.resultIndex;i<ev.results.length;i++){
+        var r=ev.results[i]; if(r.isFinal) fin+=r[0].transcript; else tmp+=r[0].transcript;
+      }
+      if(fin) opts.onFinal(voiceFix(fin));
+      opts.onInterim(tmp?voiceFix(tmp):'');
+    };
+    rec.onerror=function(ev){
+      if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){
+        toast('마이크 사용이 허용되지 않았어요. 브라우저 설정에서 마이크를 허용하거나, 키보드의 🎤 버튼을 써 주세요.');
+        if(_voice===v) voiceStop();
+      }else if(ev.error==='audio-capture'){
+        toast('마이크를 찾을 수 없어요.'); if(_voice===v) voiceStop();
+      }else if(ev.error==='network'){
+        toast('음성 인식에 인터넷 연결이 필요해요.'); if(_voice===v) voiceStop();
+      }
+      // no-speech / aborted 는 조용히 다시 듣기
+    };
+    rec.onend=function(){
+      opts.onInterim('');
+      if(_voice===v && !v.stopped){
+        if(opts.alive && !opts.alive()){ voiceStop(); return; }   // 폼이 닫혔으면 끝
+        setTimeout(function(){ if(_voice===v&&!v.stopped){ try{ boot(); }catch(e){ voiceStop(); } } },150);
+      }
+    };
+    rec.start();
+  }
+  _voice=v;
+  try{ boot(); }catch(e){ _voice=null; toast('음성 인식을 시작하지 못했어요. 키보드의 🎤 버튼을 써 주세요.'); return false; }
+  return true;
+}
+
+// 말머리로 칸 나누기 — "니즈 … 진행 … 피드백 …"
+// 말머리가 없으면 '진행' 칸으로. 반환: {needs, proposal, note}
+function voiceSplit(text){
+  var out={needs:'',proposal:'',note:''};
+  var key={'니즈':'needs','진행':'proposal','피드백':'note'};
+  var re=/(^|\s)(니즈|진행|피드백)(?=\s|$|[.,:])[.,:]?/g, cur='proposal', last=0, m;
+  var parts=[];
+  while((m=re.exec(text))){
+    parts.push([cur,text.slice(last,m.index)]);
+    cur=key[m[2]]; last=re.lastIndex;
+  }
+  parts.push([cur,text.slice(last)]);
+  parts.forEach(function(p){ var t=p[1].trim(); if(t) out[p[0]]=(out[p[0]]?out[p[0]]+' ':'')+t; });
+  return out;
+}
+function appendTo(el,t){ if(!el||!t) return; el.value=(el.value.trim()?el.value.trim()+'\n':'')+t; el.dispatchEvent(new Event('input',{bubbles:true})); }
+
+// 제품·사업·시스템 기록 폼 — [🎤 말로 기록하기] 한 번에 니즈·진행·피드백
+function voiceSetupForm(formEl,type){
+  var needs=formEl.querySelector('[id="ef_needs"]'); if(!needs) return;
+  var bar=document.createElement('div'); bar.className='voice-bar';
+  bar.innerHTML='<div class="voice-main"><button type="button" class="voice-btn">🎤 말로 기록하기</button>'+
+    '<div class="voice-guide"><b>니즈</b> … <b>진행</b> … <b>피드백</b> … 처럼 말머리를 붙여 말하면 칸에 나눠 들어갑니다.</div></div>'+
+    '<div class="voice-live"></div>';
+  needs.closest('.fld').parentNode.insertBefore(bar,needs.closest('.fld'));
+  var btn=bar.querySelector('.voice-btn'), live=bar.querySelector('.voice-live');
+  var said='';
+  function show(tmp){ live.innerHTML=esc(said)+(tmp?' <i>'+esc(tmp)+'</i>':'')||'<i>듣고 있어요…</i>'; if(!said&&!tmp) live.innerHTML='<i>듣고 있어요… 말씀하세요</i>'; }
+  btn.addEventListener('click',function(){
+    if(_voice&&_voice.btn===btn){ voiceStop(); return; }
+    said='';
+    var ok=voiceStart({
+      btn:btn,
+      alive:function(){ return btn.isConnected; },
+      onInterim:function(t){ show(t); },
+      onFinal:function(t){ said=(said?said+' ':'')+t; show(''); },
+      onDone:function(){
+        btn.classList.remove('on'); btn.textContent='🎤 말로 기록하기';
+        if(!btn.isConnected) return;
+        if(!said){ live.classList.remove('show'); return; }
+        var sp=voiceSplit(said);
+        appendTo(formEl.querySelector('[id="ef_needs"]'),sp.needs);
+        appendTo(formEl.querySelector('[id="ef_proposal"]'),sp.proposal);
+        appendTo(formEl.querySelector('[id="ef_note"]'),sp.note);
+        live.innerHTML='✅ 칸에 넣었어요. 내용을 확인하고 3% 액션·단계를 고른 뒤 [저장]을 눌러 주세요.';
+        setTimeout(function(){ if(live.isConnected) live.classList.remove('show'); },6000);
+      }
+    });
+    if(ok){ _voice.btn=btn; btn.classList.add('on'); btn.textContent='■ 다 말했어요'; live.classList.add('show'); show(''); }
+  });
+}
+
+// ── [v38] 어느 칸이든 말로 — 글자 칸을 누르면 오른쪽 아래에 [🎤 말로 입력] ──
+function voiceEligible(el){
+  if(!el||el.disabled||el.readOnly) return false;
+  if(el.tagName==='TEXTAREA') return true;
+  if(el.tagName!=='INPUT') return false;
+  var t=(el.getAttribute('type')||'text').toLowerCase();
+  return (t==='text'||t==='search')&&el.id!=='gateInput';
+}
+var _vTarget=null, _vHideT=null;
+function voiceFab(){
+  var f=document.getElementById('voiceFab'); if(f) return f;
+  f=document.createElement('button'); f.type='button'; f.id='voiceFab'; f.className='voice-fab'; f.textContent='🎤 말로 입력';
+  f.setAttribute('aria-label','선택한 칸에 말로 입력');
+  f.addEventListener('pointerdown',function(e){ e.preventDefault(); });   // 칸 선택이 풀리지 않게
+  f.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  f.addEventListener('click',function(){
+    if(_voice&&_voice.btn===f){ voiceStop(); return; }
+    var ta=_vTarget; if(!ta||!ta.isConnected){ voiceFabHide(); return; }
+    var multi=ta.tagName==='TEXTAREA', base=ta.value;
+    var ok=voiceStart({
+      btn:f,
+      alive:function(){ return ta.isConnected; },
+      onInterim:function(t){ ta.value=base+(t?((base.trim()?' ':'')+t):''); },
+      onFinal:function(t){ base=(base.trim()?base.replace(/\s+$/,'')+' ':'')+t; ta.value=base; ta.dispatchEvent(new Event('input',{bubbles:true})); },
+      onDone:function(){
+        ta.value=base; ta.dispatchEvent(new Event('input',{bubbles:true})); ta.dispatchEvent(new Event('change',{bubbles:true}));
+        ta.classList.remove('voice-target'); f.classList.remove('on'); f.textContent='🎤 말로 입력';
+        if(document.activeElement!==ta) voiceFabHide();
+      }
+    });
+    if(ok){
+      _voice.btn=f; f.classList.add('on'); f.textContent='■ 멈추기'; ta.classList.add('voice-target');
+      if(window.matchMedia&&matchMedia('(pointer:coarse)').matches) ta.blur();   // 폰: 키보드 내리고 화면 보이게
+    }
+  });
+  document.body.appendChild(f); return f;
+}
+function voiceFabPlace(){
+  var f=document.getElementById('voiceFab'); if(!f) return;
+  var vv=window.visualViewport, kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+  var nav=document.querySelector('.workspace-nav'), navH=0;
+  if(nav){ var r=nav.getBoundingClientRect(); if(r.top>window.innerHeight/2) navH=window.innerHeight-r.top; }
+  f.style.bottom=(kb>60?kb+10:navH+14)+'px';
+}
+function voiceFabShow(el){ clearTimeout(_vHideT); _vTarget=el; var f=voiceFab(); f.classList.add('show'); voiceFabPlace(); }
+function voiceFabHide(){ var f=document.getElementById('voiceFab'); if(f&&!(_voice&&_voice.btn===f)) f.classList.remove('show'); }
+document.addEventListener('focusin',function(e){
+  if(!voiceEligible(e.target)) return;
+  if(_voice&&_voice.btn&&_voice.btn.id==='voiceFab'&&_vTarget!==e.target) voiceStop();   // 다른 칸으로 옮기면 멈춤
+  voiceFabShow(e.target);
+});
+document.addEventListener('focusout',function(){
+  clearTimeout(_vHideT);
+  _vHideT=setTimeout(function(){ if(!voiceEligible(document.activeElement)) voiceFabHide(); },350);
+});
+if(window.visualViewport){ visualViewport.addEventListener('resize',voiceFabPlace); visualViewport.addEventListener('scroll',voiceFabPlace); }
+window.addEventListener('resize',voiceFabPlace);
+// 듣는 중에 [저장]·[취소] 등 다른 버튼을 누르면, 먼저 듣기를 끝내 말한 내용까지 칸에 넣는다
+document.addEventListener('click',function(e){
+  if(!_voice) return;
+  var b=e.target&&e.target.closest&&e.target.closest('button');
+  if(!b||b===_voice.btn||b.closest('.voice-bar')||b.closest('.vplan')) return;
+  voiceStop();
+},true);
+
+// ── [v38] 말로 계획하기 — 영역 고르고 What → Why → How 차례로 묻기 ──
+var VPLAN_Q={what:['What','무엇을 하실 건가요?'],why:['Why','왜 하시나요? (그분께 어떤 의미인가요)'],how:['How','어떻게 하실 건가요?']};
+var VPLAN_AREA={product:'📦 제품',business:'💼 사업',system:'🎓 시스템'};
+function voicePlanSetup(wrap){
+  wrap.querySelectorAll('.date-plan-voice-btn').forEach(function(btn){
+    btn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var card=document.getElementById('dpc-'+btn.dataset.date); if(!card) return;
+      var box=card.querySelector('.vplan');
+      if(box){ voiceStop(); box.remove(); return; }
+      box=document.createElement('div'); box.className='vplan';
+      card.querySelector('.date-plan-footer').insertAdjacentElement('beforebegin',box);
+      vplanPickArea(card,box);
+    });
+  });
+}
+function vplanPickArea(card,box){
+  box.innerHTML='<div class="vplan-q">어느 영역을 계획할까요?</div><div class="vplan-chips">'+
+    Object.keys(VPLAN_AREA).map(function(k){ return '<button type="button" data-area="'+k+'">'+VPLAN_AREA[k]+'</button>'; }).join('')+
+    '</div><div class="vplan-foot"><button type="button" class="vplan-close">닫기</button></div>';
+  box.querySelectorAll('[data-area]').forEach(function(b){ b.addEventListener('click',function(){ vplanAsk(card,box,b.dataset.area,0); }); });
+  box.querySelector('.vplan-close').addEventListener('click',function(){ voiceStop(); box.remove(); });
+}
+function vplanAsk(card,box,area,idx){
+  var rows=['what','why','how'];
+  if(idx>=rows.length){
+    box.innerHTML='<div class="vplan-q">✅ '+VPLAN_AREA[area]+' 계획을 칸에 넣었어요.</div><div class="vplan-sub">확인하고 [💾 저장]을 눌러 주세요. 다른 영역도 말로 계획할 수 있어요.</div>'+
+      '<div class="vplan-foot"><button type="button" class="vplan-more">다른 영역</button><button type="button" class="vplan-close">닫기</button></div>';
+    box.querySelector('.vplan-more').addEventListener('click',function(){ vplanPickArea(card,box); });
+    box.querySelector('.vplan-close').addEventListener('click',function(){ box.remove(); });
+    return;
+  }
+  var key=rows[idx], ta=card.querySelector('.date-plan-textarea[data-row="'+key+'"][data-type="'+area+'"]');
+  if(!ta){ vplanAsk(card,box,area,idx+1); return; }
+  box.innerHTML='<div class="vplan-step">'+VPLAN_AREA[area]+' · '+(idx+1)+'/3</div>'+
+    '<div class="vplan-q"><b>'+VPLAN_Q[key][0]+'</b> — '+VPLAN_Q[key][1]+'</div>'+
+    '<div class="vplan-live"><i>듣고 있어요… 말씀하세요</i></div>'+
+    '<div class="vplan-foot"><button type="button" class="vplan-next">'+(idx<2?'다음 →':'끝내기 ✓')+'</button><button type="button" class="vplan-close">그만</button></div>';
+  var live=box.querySelector('.vplan-live'), said='';
+  ta.classList.add('voice-target');
+  function show(tmp){ live.innerHTML=(said||tmp)?esc(said)+(tmp?' <i>'+esc(tmp)+'</i>':''):'<i>듣고 있어요… 말씀하세요</i>'; }
+  var nextBtn=box.querySelector('.vplan-next');
+  var ok=voiceStart({
+    btn:nextBtn,
+    alive:function(){ return box.isConnected&&ta.isConnected; },
+    onInterim:function(t){ show(t); },
+    onFinal:function(t){ said=(said?said+' ':'')+t; show(''); },
+    onDone:function(){
+      ta.classList.remove('voice-target');
+      if(said){ ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+said; ta.dispatchEvent(new Event('input',{bubbles:true})); }
+    }
+  });
+  if(!ok){ ta.classList.remove('voice-target'); box.remove(); return; }
+  nextBtn.addEventListener('click',function(){ voiceStop(); vplanAsk(card,box,area,idx+1); });
+  box.querySelector('.vplan-close').addEventListener('click',function(){ voiceStop(); box.remove(); });
 }
 
 // ── 간편소통 (전화·톡 등 짧은 소통, 별도 계획/단계 없이 날짜+내용만) ──
@@ -2080,6 +2360,7 @@ function renderGoalInline(){
 
 // ── 기록 인라인 폼 ─────────────────────────────────────
 function closeAllForms(){
+  voiceStop();   // [v38]
   ['product','business','system','quick'].forEach(t=>{   // [v37] 간편소통 폼도 닫음
     const f=document.getElementById('form-'+t);
     if(!f) return;
@@ -2411,6 +2692,7 @@ function renderMonthPlanCards(cc){
     html+='<div class="date-plan-footer">';
     if(!locked) html+='<button class="date-plan-save-btn" data-date="'+date+'">💾 저장</button>';
     if(!locked) html+='<button class="date-plan-record-btn" data-date="'+date+'">📝 실행 기록</button>';
+    if(!locked) html+='<button class="date-plan-voice-btn" data-date="'+date+'">🎤 말로 계획</button>';   // [v38]
     if(!locked&&isPast) html+='<button class="date-plan-done-btn" data-date="'+date+'" style="padding:5px 12px;border-radius:8px;border:none;background:#f1f2f5;color:var(--sub);font-size:11.5px;font-weight:700;">🔒 완료</button>';
     html+='</div>';
     html+='</div>';
@@ -2418,6 +2700,7 @@ function renderMonthPlanCards(cc){
   });
 
   wrap.innerHTML=html;
+  voicePlanSetup(wrap);   // [v38] 말로 계획하기
 
   // 헤더 클릭 → 접기/펼치기
   wrap.querySelectorAll('.date-plan-header').forEach(function(hdr){
@@ -2747,6 +3030,7 @@ function openForm(type,entryId){
   const formEl=document.getElementById('form-'+type);
   formEl.innerHTML=buildForm(type,existing);
   formEl.classList.add('open');
+  voiceSetupForm(formEl,type);   // [v38] 음성 기록
   // 제품·사업·시스템 폼이 같은 id를 쓰므로, 반드시 이 폼 안에서만 찾는다
   const q=function(id){ return formEl.querySelector('[id="'+id+'"]'); };
 
@@ -3991,6 +4275,7 @@ function workspaceRoute(page){
   if(page==='home'){renderTotalSummary();renderGameMatrix();renderResultSummary();}
   if(page==='people')renderList();
   if(page==='stats')renderStatView();
+  voiceStop();   // [v38] 화면 이동 시 듣기 멈춤
   renderBackupInfo();   // [v37]
   window.scrollTo(0,0);
 }
