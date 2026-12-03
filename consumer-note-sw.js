@@ -5,7 +5,7 @@
 //   오프라인 → 마지막으로 받아둔 것으로 작동
 //
 // ▼ 새 버전을 올릴 때 이 줄의 번호만 바꾼다
-const CACHE_NAME = 'consumer-note-v37';
+const CACHE_NAME = 'consumer-note-v38';
 // ─────────────────────────────────────────────────────────
 
 const FILES = [
